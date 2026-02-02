@@ -1,0 +1,26 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Posts" %>
+
+<div class="grid">
+  <div class="flex justify-between">
+    <h1>Posts</h1>
+    <%= link_to "New post", new_post_path %>
+  </div>
+</div>
+
+<div id="posts">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Post Title</th>
+        <th scope="col">Post Created At</th>
+        <th scope="col">Post Comments</th>
+        <th scope="col">Post Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <%= render partial: "posts/post", collection: @posts %>
+    </tbody>
+  </table>
+</div>

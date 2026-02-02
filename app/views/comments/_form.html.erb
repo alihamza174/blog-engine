@@ -1,0 +1,25 @@
+<%= form_with(model: [post, comment], data: { turbo: true, controller: "character-counter", character_counter_max_value: 500, character_counter_min_value: 10 }) do |form| %>
+  <% if comment.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(comment.errors.count, "error") %> prohibited this comment from being saved:</h2>
+
+      <ul>
+        <% comment.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :content, style: "display: block" %>
+    <%= form.rich_text_area :content, required: true, data: { character_counter_target: "input" } %>
+    <div class="character-counter-display mt-1">
+      <small data-character-counter-target="counter" class="text-muted">0 / 500 characters</small>
+    </div>
+  </div>
+
+  <div class="mt-2">
+    <%= form.submit "Post Comment", class: "contrast" %>
+  </div>
+<% end %>

@@ -1,0 +1,6 @@
+<%= turbo_stream.prepend "comments", partial: "comments/comment", locals: { comment: @comment } %>
+<%= turbo_stream.replace "comment_form" do %>
+  <div id="comment_form" class="mt-4">
+    <%= render "comments/form", post: @post, comment: Comment.new %>
+  </div>
+<% end %>

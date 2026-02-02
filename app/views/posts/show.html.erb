@@ -1,0 +1,17 @@
+<p style="color: green"><%= notice %></p>
+
+<div>
+  <h1><%= @post.title %></h1>
+  <%= @post.content %>
+</div>
+
+<h1>Comments</h1>
+<div id="comments">
+  <% @post.comments.each do |comment| %>
+    <%= render comment %>
+  <% end %>
+</div>
+
+<div id="comment_form" class="mt-4">
+  <%= render "comments/form", post: @post, comment: @comment %>
+</div>
